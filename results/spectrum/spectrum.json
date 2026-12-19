@@ -1,0 +1,284 @@
+{
+  "note": "all signals simulated in software; no spectrum analyser was used",
+  "rbw_vbw": {
+    "noise_density_dBm_Hz": -150.0,
+    "tone_dBm": -30.0,
+    "rows": [
+      {
+        "rbw_Hz": 1000000.0,
+        "segments": 2795,
+        "noise_power_avg_dBm": -90.0,
+        "noise_log_avg_dBm": -92.5,
+        "noise_expected_dBm": -90.0,
+        "tone_peak_dBm": -30.0,
+        "density_from_trace_dBm_Hz": -150.0
+      },
+      {
+        "rbw_Hz": 300000.0,
+        "segments": 837,
+        "noise_power_avg_dBm": -95.23,
+        "noise_log_avg_dBm": -97.73,
+        "noise_expected_dBm": -95.23,
+        "tone_peak_dBm": -30.0,
+        "density_from_trace_dBm_Hz": -150.0
+      },
+      {
+        "rbw_Hz": 100000.0,
+        "segments": 278,
+        "noise_power_avg_dBm": -100.01,
+        "noise_log_avg_dBm": -102.51,
+        "noise_expected_dBm": -100.0,
+        "tone_peak_dBm": -30.0,
+        "density_from_trace_dBm_Hz": -150.01
+      },
+      {
+        "rbw_Hz": 30000.0,
+        "segments": 82,
+        "noise_power_avg_dBm": -105.25,
+        "noise_log_avg_dBm": -107.73,
+        "noise_expected_dBm": -105.23,
+        "tone_peak_dBm": -30.0,
+        "density_from_trace_dBm_Hz": -150.02
+      },
+      {
+        "rbw_Hz": 10000.0,
+        "segments": 26,
+        "noise_power_avg_dBm": -110.08,
+        "noise_log_avg_dBm": -112.5,
+        "noise_expected_dBm": -110.0,
+        "tone_peak_dBm": -30.0,
+        "density_from_trace_dBm_Hz": -150.08
+      }
+    ],
+    "noise_slope_dB_per_decade_rbw": 10.036,
+    "log_avg_bias_dB": -2.48,
+    "log_avg_bias_theory_dB": -2.507,
+    "tone_level_spread_dB": 0.0,
+    "two_tone_50kHz_resolution": {
+      "100k": {
+        "dip_dB": 0.0,
+        "resolved": false
+      },
+      "30k": {
+        "dip_dB": 4.17,
+        "resolved": true
+      },
+      "10k": {
+        "dip_dB": 40.44,
+        "resolved": true
+      }
+    },
+    "vbw_ratio_vs_noise_std_dB": {
+      "1.0": 5.643,
+      "0.3": 2.359,
+      "0.1": 1.412,
+      "0.03": 0.851
+    }
+  },
+  "phase_noise": {
+    "carrier_Hz": 50000000.0,
+    "rbw_Hz": 1000.0,
+    "segments": 19,
+    "profile": [
+      [
+        1000.0,
+        -70
+      ],
+      [
+        10000.0,
+        -95
+      ],
+      [
+        100000.0,
+        -115
+      ],
+      [
+        1000000.0,
+        -135
+      ],
+      [
+        10000000.0,
+        -145
+      ],
+      [
+        20000000.0,
+        -145
+      ],
+      [
+        40000000.0,
+        -220
+      ],
+      [
+        100000000.0,
+        -220
+      ]
+    ],
+    "offsets": {
+      "1e+04": {
+        "spec_dBc_Hz": -95.0,
+        "measured_dBc_Hz": -96.17
+      },
+      "3e+04": {
+        "spec_dBc_Hz": -104.5,
+        "measured_dBc_Hz": -104.2
+      },
+      "1e+05": {
+        "spec_dBc_Hz": -115.0,
+        "measured_dBc_Hz": -114.98
+      },
+      "1e+06": {
+        "spec_dBc_Hz": -135.0,
+        "measured_dBc_Hz": -134.76
+      },
+      "1e+07": {
+        "spec_dBc_Hz": -145.0,
+        "measured_dBc_Hz": -144.69
+      }
+    },
+    "rms_jitter_1e4_1e7_profile_fs": 8057.0,
+    "rms_jitter_1e4_1e7_synth_fs": 8138.3,
+    "note": "profile rolled off above 20 MHz offset so sidebands do not alias past fs/2"
+  },
+  "amplifier": {
+    "model": "y = a1 x + a2 x^2 + a3 x^3",
+    "a1": 10.0,
+    "a2": 0.3,
+    "a3": -421.637,
+    "small_signal_gain_dB": 19.997,
+    "iip3_analytic_dBm": -5.0,
+    "p1db_in_analytic_dBm": -14.636,
+    "p1db_in_simulated_dBm": -14.655,
+    "iip3_minus_p1db_dB": 9.655,
+    "im3_slope_dB_per_dB": 3.0,
+    "two_tone": [
+      {
+        "pin_dBm": -40.0,
+        "p_fund_dBm": -20.008,
+        "p_im3_dBm": -90.0,
+        "iip3_extracted_dBm": -5.004
+      },
+      {
+        "pin_dBm": -35.0,
+        "p_fund_dBm": -15.026,
+        "p_im3_dBm": -75.0,
+        "iip3_extracted_dBm": -5.013
+      },
+      {
+        "pin_dBm": -30.0,
+        "p_fund_dBm": -10.083,
+        "p_im3_dBm": -60.0,
+        "iip3_extracted_dBm": -5.041
+      },
+      {
+        "pin_dBm": -25.0,
+        "p_fund_dBm": -5.265,
+        "p_im3_dBm": -45.0,
+        "iip3_extracted_dBm": -5.132
+      },
+      {
+        "pin_dBm": -20.0,
+        "p_fund_dBm": -0.866,
+        "p_im3_dBm": -30.0,
+        "iip3_extracted_dBm": -5.433
+      },
+      {
+        "pin_dBm": -15.0,
+        "p_fund_dBm": 1.902,
+        "p_im3_dBm": -15.0,
+        "iip3_extracted_dBm": -6.549
+      },
+      {
+        "pin_dBm": -10.0,
+        "p_fund_dBm": -15.795,
+        "p_im3_dBm": -0.0,
+        "iip3_extracted_dBm": -17.897
+      }
+    ]
+  },
+  "mixer": {
+    "f_rf_GHz": 2.45,
+    "p_rf_dBm": -30.0,
+    "f_lo_GHz": 2.2,
+    "p_lo_dBm": 7.0,
+    "mixer": "power series sum c_k (v_rf + v_lo)^k, c = (0, 1, 0.5, 0.2, 0.08, 0.03)",
+    "if_MHz": 250.0,
+    "if_dBm": -38.03,
+    "conversion_gain_dB": -8.03,
+    "peaks_above_-120dBm": 21,
+    "peaks_identified": 21,
+    "strongest": [
+      {
+        "f_MHz": 2200.0,
+        "p_dBm": 7.7,
+        "m_lo": 1,
+        "n_rf": 0
+      },
+      {
+        "f_MHz": 4400.0,
+        "p_dBm": -7.4,
+        "m_lo": 2,
+        "n_rf": 0
+      },
+      {
+        "f_MHz": 6600.0,
+        "p_dBm": -24.2,
+        "m_lo": 3,
+        "n_rf": 0
+      },
+      {
+        "f_MHz": 2450.0,
+        "p_dBm": -28.7,
+        "m_lo": 0,
+        "n_rf": 1
+      },
+      {
+        "f_MHz": 250.0,
+        "p_dBm": -38.0,
+        "m_lo": 1,
+        "n_rf": -1
+      },
+      {
+        "f_MHz": 4650.0,
+        "p_dBm": -38.0,
+        "m_lo": 1,
+        "n_rf": 1
+      },
+      {
+        "f_MHz": 8800.0,
+        "p_dBm": -42.0,
+        "m_lo": 4,
+        "n_rf": 0
+      },
+      {
+        "f_MHz": 1950.0,
+        "p_dBm": -51.5,
+        "m_lo": 2,
+        "n_rf": -1
+      },
+      {
+        "f_MHz": 6850.0,
+        "p_dBm": -51.5,
+        "m_lo": 2,
+        "n_rf": 1
+      },
+      {
+        "f_MHz": 11000.0,
+        "p_dBm": -59.5,
+        "m_lo": 5,
+        "n_rf": 0
+      },
+      {
+        "f_MHz": 4150.0,
+        "p_dBm": -67.0,
+        "m_lo": 3,
+        "n_rf": -1
+      },
+      {
+        "f_MHz": 9050.0,
+        "p_dBm": -67.0,
+        "m_lo": 3,
+        "n_rf": 1
+      }
+    ]
+  }
+}

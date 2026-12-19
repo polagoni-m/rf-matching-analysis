@@ -400,7 +400,7 @@ def monte_carlo(elements, f, zl_f, zs=50.0, par: Parasitics = Parasitics(), n=20
 def bandwidth_at(f, gamma_mag, rl_db=10.0, f0=None):
     """Contiguous bandwidth around f0 (or the best point) where RL >= rl_db."""
     f = np.asarray(f)
-    ok = -20 * np.log10(np.asarray(gamma_mag)) >= rl_db
+    ok = -20 * np.log10(np.maximum(np.asarray(gamma_mag), 1e-15)) >= rl_db
     i0 = int(np.argmin(np.abs(f - f0))) if f0 is not None else int(np.argmin(gamma_mag))
     if not ok[i0]:
         return 0.0, np.nan, np.nan

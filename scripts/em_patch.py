@@ -82,6 +82,7 @@ def run_patch(sub: Substrate, L, W, y0, tag, f0=2.45e9, fc=1.0e9, threads=4, gnd
     t0 = time.time()
     fdtd.Run(str(sim), cleanup=True, verbose=0, numThreads=threads)
     wall = time.time() - t0
+    os.chdir(ROOT)  # the solver leaves the process inside the simulation folder
 
     f = np.linspace(1.8e9, 3.2e9, 1401)
     port.CalcPort(str(sim), f)

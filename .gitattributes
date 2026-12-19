@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+# third-party data is kept byte-for-byte as published (checksums in SHA256SUMS)
+data/scikit-rf/** -text

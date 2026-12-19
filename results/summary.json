@@ -1,0 +1,393 @@
+{
+  "microstrip": {
+    "FR-4 1.6 mm": {
+      "er": 4.4,
+      "tand": 0.02,
+      "h_mm": 1.6,
+      "lines": {
+        "25ohm": {
+          "w_mm": 8.327,
+          "eeff_static": 3.6368,
+          "eeff_2p45GHz": 3.7212,
+          "loss_dB_per_m_915MHz": 3.384,
+          "loss_dB_per_m_2p45GHz": 8.894,
+          "loss_dB_per_m_5p8GHz": 21.217,
+          "alpha_d_share_2p45GHz": 0.915
+        },
+        "50ohm": {
+          "w_mm": 3.017,
+          "eeff_static": 3.3025,
+          "eeff_2p45GHz": 3.3547,
+          "loss_dB_per_m_915MHz": 3.277,
+          "loss_dB_per_m_2p45GHz": 8.464,
+          "loss_dB_per_m_5p8GHz": 19.922,
+          "alpha_d_share_2p45GHz": 0.877
+        },
+        "75ohm": {
+          "w_mm": 1.381,
+          "eeff_static": 3.0994,
+          "eeff_2p45GHz": 3.1338,
+          "loss_dB_per_m_915MHz": 3.357,
+          "loss_dB_per_m_2p45GHz": 8.483,
+          "loss_dB_per_m_5p8GHz": 19.574,
+          "alpha_d_share_2p45GHz": 0.82
+        },
+        "100ohm": {
+          "w_mm": 0.661,
+          "eeff_static": 2.9671,
+          "eeff_2p45GHz": 2.991,
+          "loss_dB_per_m_915MHz": 3.69,
+          "loss_dB_per_m_2p45GHz": 9.042,
+          "loss_dB_per_m_5p8GHz": 20.318,
+          "alpha_d_share_2p45GHz": 0.735
+        },
+        "cpw50_gap0p2mm": {
+          "s_mm": 1.803,
+          "eeff": 2.5786
+        }
+      }
+    },
+    "RO4003C-type 0.813 mm": {
+      "er": 3.55,
+      "tand": 0.0027,
+      "h_mm": 0.8130000000000001,
+      "lines": {
+        "25ohm": {
+          "w_mm": 4.794,
+          "eeff_static": 3.0072,
+          "eeff_2p45GHz": 3.0307,
+          "loss_dB_per_m_915MHz": 0.96,
+          "loss_dB_per_m_2p45GHz": 2.021,
+          "loss_dB_per_m_5p8GHz": 4.147,
+          "alpha_d_share_2p45GHz": 0.484
+        },
+        "50ohm": {
+          "w_mm": 1.776,
+          "eeff_static": 2.7531,
+          "eeff_2p45GHz": 2.7673,
+          "loss_dB_per_m_915MHz": 1.138,
+          "loss_dB_per_m_2p45GHz": 2.302,
+          "loss_dB_per_m_5p8GHz": 4.572,
+          "alpha_d_share_2p45GHz": 0.387
+        },
+        "75ohm": {
+          "w_mm": 0.838,
+          "eeff_static": 2.5917,
+          "eeff_2p45GHz": 2.6009,
+          "loss_dB_per_m_915MHz": 1.45,
+          "loss_dB_per_m_2p45GHz": 2.83,
+          "loss_dB_per_m_5p8GHz": 5.45,
+          "alpha_d_share_2p45GHz": 0.294
+        },
+        "100ohm": {
+          "w_mm": 0.415,
+          "eeff_static": 2.4791,
+          "eeff_2p45GHz": 2.4854,
+          "loss_dB_per_m_915MHz": 2.021,
+          "loss_dB_per_m_2p45GHz": 3.816,
+          "loss_dB_per_m_5p8GHz": 7.139,
+          "alpha_d_share_2p45GHz": 0.207
+        },
+        "cpw50_gap0p2mm": {
+          "s_mm": 3.475,
+          "eeff": 1.8997
+        }
+      }
+    }
+  },
+  "patch_em": {
+    "ro4003c": {
+      "analytic": {
+        "W_mm": 40.56,
+        "L_mm": 32.06,
+        "eeff": 3.3335,
+        "R_edge_ohm": 288.5,
+        "inset_50ohm_mm": 11.65,
+        "bw_vswr2_MHz": 29.5,
+        "directivity_dBi": 6.37
+      },
+      "runs": {
+        "run1": {
+          "L_mm": 32.055289231490605,
+          "W_mm": 40.563360047633175,
+          "feed_inset_mm": 11.646309471339361,
+          "f_res_GHz": 2.383,
+          "s11_min_dB": -11.314069593658713,
+          "zin_at_fres": [
+            29.83627825917632,
+            8.338619050094708
+          ],
+          "bw_10dB_MHz": 14.0,
+          "bw_vswr2_MHz": 17.0,
+          "directivity_dBi": 7.246008259598029,
+          "rad_efficiency": 0.8451227524585494,
+          "gain_dBi": 6.515206199314609,
+          "front_to_back_dB": 16.0427915661013,
+          "hpbw_E_deg": 86.0,
+          "hpbw_H_deg": 76.0,
+          "mesh_cells": 229710,
+          "wall_s": 12.2
+        },
+        "run2": {
+          "L_mm": 31.17867519944576,
+          "W_mm": 40.563360047633175,
+          "feed_inset_mm": 11.327818559265998,
+          "f_res_GHz": 2.446,
+          "s11_min_dB": -10.843190581083286,
+          "zin_at_fres": [
+            29.036239213215914,
+            9.038052422005046
+          ],
+          "bw_10dB_MHz": 12.0,
+          "bw_vswr2_MHz": 15.0,
+          "directivity_dBi": 7.292055145414455,
+          "rad_efficiency": 0.851148702444104,
+          "gain_dBi": 6.592109559529604,
+          "front_to_back_dB": 16.327894491761167,
+          "hpbw_E_deg": 86.0,
+          "hpbw_H_deg": 72.0,
+          "mesh_cells": 229710,
+          "wall_s": 9.4
+        },
+        "run3": {
+          "L_mm": 31.17867519944576,
+          "W_mm": 40.563360047633175,
+          "feed_inset_mm": 9.853409148727323,
+          "f_res_GHz": 2.45,
+          "s11_min_dB": -35.94880930386839,
+          "zin_at_fres": [
+            48.47359407651359,
+            0.36713549399236906
+          ],
+          "bw_10dB_MHz": 37.0,
+          "bw_vswr2_MHz": 39.0,
+          "directivity_dBi": 7.300590916127627,
+          "rad_efficiency": 0.8453546108062703,
+          "gain_dBi": 6.570980173797562,
+          "front_to_back_dB": 16.375077841286924,
+          "hpbw_E_deg": 86.0,
+          "hpbw_H_deg": 72.0,
+          "mesh_cells": 229710,
+          "wall_s": 7.3
+        },
+        "run3_fine": {
+          "L_mm": 31.17867519944576,
+          "W_mm": 40.563360047633175,
+          "feed_inset_mm": 9.853409148727323,
+          "f_res_GHz": 2.456,
+          "s11_min_dB": -34.696705802171394,
+          "zin_at_fres": [
+            48.959276819779795,
+            1.4961457892068168
+          ],
+          "bw_10dB_MHz": 37.0,
+          "bw_vswr2_MHz": 39.0,
+          "directivity_dBi": 7.288816111456277,
+          "rad_efficiency": 0.8516077928689257,
+          "gain_dBi": 6.591212380599724,
+          "front_to_back_dB": 16.53987491318326,
+          "hpbw_E_deg": 86.0,
+          "hpbw_H_deg": 72.0,
+          "mesh_cells": 752400,
+          "wall_s": 32.0
+        }
+      },
+      "run1_freq_error_pct": -2.73,
+      "final_vs_fine_mesh_shift_MHz": 6.0,
+      "r_edge_effective_ohm": 167.5
+    },
+    "fr4": {
+      "analytic": {
+        "W_mm": 37.23,
+        "L_mm": 28.81,
+        "eeff": 4.0809,
+        "R_edge_ohm": 321.4,
+        "inset_50ohm_mm": 10.69,
+        "bw_vswr2_MHz": 27.4,
+        "directivity_dBi": 6.09
+      },
+      "runs": {
+        "run1": {
+          "L_mm": 28.809290261854397,
+          "W_mm": 37.23426118288438,
+          "feed_inset_mm": 10.68691411734902,
+          "f_res_GHz": 2.378,
+          "s11_min_dB": -5.391621855410397,
+          "zin_at_fres": [
+            15.94523720012419,
+            11.673582055239631
+          ],
+          "bw_10dB_MHz": 0.0,
+          "bw_vswr2_MHz": 0.0,
+          "directivity_dBi": 6.997013547394433,
+          "rad_efficiency": 0.4672086076591098,
+          "gain_dBi": 3.692121901802958,
+          "front_to_back_dB": 14.720083656347775,
+          "hpbw_E_deg": 88.0,
+          "hpbw_H_deg": 76.0,
+          "mesh_cells": 215208,
+          "wall_s": 6.5
+        },
+        "run2": {
+          "L_mm": 27.96264989497541,
+          "W_mm": 37.23426118288438,
+          "feed_inset_mm": 10.372849702471823,
+          "f_res_GHz": 2.445,
+          "s11_min_dB": -5.3473776845021,
+          "zin_at_fres": [
+            15.927742816683775,
+            12.34422319093399
+          ],
+          "bw_10dB_MHz": 0.0,
+          "bw_vswr2_MHz": 0.0,
+          "directivity_dBi": 7.045607099725894,
+          "rad_efficiency": 0.4839370533011883,
+          "gain_dBi": 3.89349585704218,
+          "front_to_back_dB": 14.988287233345915,
+          "hpbw_E_deg": 88.0,
+          "hpbw_H_deg": 76.0,
+          "mesh_cells": 215208,
+          "wall_s": 9.5
+        },
+        "run3": {
+          "L_mm": 27.96264989497541,
+          "W_mm": 37.23426118288438,
+          "feed_inset_mm": 7.094864965943278,
+          "f_res_GHz": 2.458,
+          "s11_min_dB": -29.461342927057498,
+          "zin_at_fres": [
+            47.03519087798791,
+            1.3679239684750404
+          ],
+          "bw_10dB_MHz": 62.0,
+          "bw_vswr2_MHz": 66.0,
+          "directivity_dBi": 7.073344469775397,
+          "rad_efficiency": 0.48952861206129994,
+          "gain_dBi": 3.971125275849108,
+          "front_to_back_dB": 15.120446043999916,
+          "hpbw_E_deg": 88.0,
+          "hpbw_H_deg": 76.0,
+          "mesh_cells": 215208,
+          "wall_s": 6.3
+        },
+        "run3_fine": {
+          "L_mm": 27.96264989497541,
+          "W_mm": 37.23426118288438,
+          "feed_inset_mm": 7.094864965943278,
+          "f_res_GHz": 2.464,
+          "s11_min_dB": -32.46717308655343,
+          "zin_at_fres": [
+            48.082131344956615,
+            1.3317705488752143
+          ],
+          "bw_10dB_MHz": 64.0,
+          "bw_vswr2_MHz": 67.0,
+          "directivity_dBi": 7.058916530089902,
+          "rad_efficiency": 0.4927036888147944,
+          "gain_dBi": 3.984774668079765,
+          "front_to_back_dB": 15.25085626423353,
+          "hpbw_E_deg": 88.0,
+          "hpbw_H_deg": 76.0,
+          "mesh_cells": 720322,
+          "wall_s": 19.5
+        }
+      },
+      "run1_freq_error_pct": -2.94,
+      "final_vs_fine_mesh_shift_MHz": 6.0,
+      "r_edge_effective_ohm": 102.4
+    }
+  },
+  "lpf_em": {
+    "design": {
+      "order": 5,
+      "ripple_dB": 0.5,
+      "fc_GHz": 3.0,
+      "substrate": "RO4003C-type 0.813 mm",
+      "g": [
+        1.7058213827945445,
+        1.2296101340704064,
+        2.540880903256878,
+        1.2296101340704062,
+        1.7058213827945443,
+        1.0
+      ],
+      "sections": [
+        {
+          "kind": "C",
+          "z0": 20.0,
+          "w_mm": 6.342988863704678,
+          "len_mm": 6.150281116635385
+        },
+        {
+          "kind": "L",
+          "z0": 110.0,
+          "w_mm": 0.31243595897020854,
+          "len_mm": 5.679491180365788
+        },
+        {
+          "kind": "C",
+          "z0": 20.0,
+          "w_mm": 6.342988863704678,
+          "len_mm": 9.161059883842732
+        },
+        {
+          "kind": "L",
+          "z0": 110.0,
+          "w_mm": 0.31243595897020854,
+          "len_mm": 5.679491180365786
+        },
+        {
+          "kind": "C",
+          "z0": 20.0,
+          "w_mm": 6.342988863704678,
+          "len_mm": 6.150281116635385
+        }
+      ],
+      "mesh_cells": 903096,
+      "wall_s": 62.0,
+      "max_timesteps": 120000,
+      "end_criteria_dB": -40,
+      "threads": 4,
+      "res_div": 40
+    },
+    "em": {
+      "f_3dB_GHz": 2.722,
+      "max_insertion_loss_0p1_2p5GHz_dB": 0.606,
+      "worst_rl_2p4_2p4835GHz_dB": 9.9,
+      "s21_4p9GHz_dB": -26.13,
+      "s21_7p35GHz_dB": -21.37
+    },
+    "analytic": {
+      "f_3dB_GHz": 2.985,
+      "max_insertion_loss_0p1_2p5GHz_dB": 0.308,
+      "worst_rl_2p4_2p4835GHz_dB": 16.01,
+      "s21_4p9GHz_dB": -24.7,
+      "s21_7p35GHz_dB": -26.75
+    },
+    "f_3dB_shift_pct": -8.81
+  },
+  "textbook_checks": {
+    "l_network_ex5_1": [
+      "series L 39 nH",
+      "shunt C 0.923 pF",
+      "series C 2.6 pF",
+      "shunt L 46.1 nH"
+    ],
+    "stub_ex5_2": [
+      {
+        "d": 0.1104,
+        "l_short": 0.095
+      },
+      {
+        "d": 0.2594,
+        "l_short": 0.405
+      }
+    ],
+    "chebyshev_ex5_7": [
+      57.48,
+      70.71,
+      86.99
+    ],
+    "balanis_ex14_3_R_edge_ohm": 228.4
+  }
+}

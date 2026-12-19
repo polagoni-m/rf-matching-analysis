@@ -43,6 +43,27 @@ flowchart LR
 | `rfma/vna.py` | synthetic two-port error model (8-term + switch terms = 12-term), cal-kit standard models, one-port OSL solver |
 | `rfma/spectrum.py` | FFT analyser with RBW / log or power detector / VBW emulation, phase-noise synthesis, polynomial amplifier P1dB and two-tone IP3, mixer spur table |
 
+## Theory in brief
+
+- **Lines.** Z0 = sqrt((R + jwL)/(G + jwC)) and gamma = alpha + j beta = sqrt((R + jwL)(G + jwC)).
+  Zin = Z0 (ZL + Z0 tanh(gamma l)) / (Z0 + ZL tanh(gamma l)) and Gamma = (ZL - Z0)/(ZL + Z0).
+  VSWR = (1 + |Gamma|)/(1 - |Gamma|), RL = -20 log|Gamma| and mismatch loss = -10 log(1 - |Gamma|²).
+  Moving a distance d towards the source rotates Gamma by -2 beta d on the Smith chart.
+- **Microstrip.** Quasi-TEM Z0 and eps_eff come from conformal-mapping fits (Hammerstad-Jensen).
+  Dispersion pulls eps_eff towards er as frequency rises (Kirschning-Jansen). Dielectric loss grows
+  in proportion to f tan d; conductor loss grows as sqrt(f) times a roughness factor.
+- **Matching.** An L-section is set by its loaded Q, Q = sqrt(R_high/R_low - 1). Pi and T networks
+  add a virtual resistance to choose a higher Q, which narrows the bandwidth. Stubs and quarter-wave
+  sections are the distributed versions. Multi-section binomial and Chebyshev transformers trade
+  ripple for bandwidth using the small-reflection theory. Real chip parts add ESR, ESL and a
+  self-resonant frequency, which detune high-Q designs first.
+- **Calibration.** An error box at each port (e00, e11, e10e01) plus switch terms forms the 12-term
+  model. SOLT solves it from known standards, so errors in the standard definitions go straight into
+  the result. TRL needs only the line impedance and the reflect sign.
+- **Spectrum analysis.** The displayed noise is N0 + 10 log(RBW). Averaging the log-detected noise
+  reads 2.51 dB low. Phase noise is L(f) = P(offset)/P(carrier)/RBW. For a cubic nonlinearity,
+  IIP3 sits 9.6 dB above the input P1dB, and IM3 rises 3 dB per dB of input.
+
 ## How to run
 
 ```bash

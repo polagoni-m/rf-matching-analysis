@@ -1,0 +1,32 @@
+{
+  "tag": "ro4003c_run2",
+  "substrate": "RO4003C-type 1.524 mm",
+  "er": 3.55,
+  "tand": 0.0027,
+  "h_mm": 1.524,
+  "L_mm": 31.17867519944576,
+  "W_mm": 40.563360047633175,
+  "feed_inset_mm": 11.327818559265998,
+  "ground_mm": [
+    71.17867519944576,
+    80.56336004763318
+  ],
+  "mesh_cells": 229710,
+  "cells_per_lambda_min": 25,
+  "wall_s": 9.4,
+  "threads": 4,
+  "f_res_GHz": 2.446,
+  "s11_min_dB": -10.843190581083286,
+  "zin_at_fres": [
+    29.036239213215914,
+    9.038052422005046
+  ],
+  "bw_10dB_MHz": 12.0,
+  "bw_vswr2_MHz": 15.0,
+  "directivity_dBi": 7.292055145414455,
+  "rad_efficiency": 0.851148702444104,
+  "gain_dBi": 6.592109559529604,
+  "front_to_back_dB": 16.327894491761167,
+  "hpbw_E_deg": 86.0,
+  "hpbw_H_deg": 72.0
+}

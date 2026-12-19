@@ -1,0 +1,32 @@
+{
+  "tag": "fr4_run3_fine",
+  "substrate": "FR-4 1.6 mm",
+  "er": 4.4,
+  "tand": 0.02,
+  "h_mm": 1.6,
+  "L_mm": 27.96264989497541,
+  "W_mm": 37.23426118288438,
+  "feed_inset_mm": 7.094864965943278,
+  "ground_mm": [
+    67.96264989497541,
+    77.23426118288438
+  ],
+  "mesh_cells": 720322,
+  "cells_per_lambda_min": 40,
+  "wall_s": 19.5,
+  "threads": 4,
+  "f_res_GHz": 2.464,
+  "s11_min_dB": -32.46717308655343,
+  "zin_at_fres": [
+    48.082131344956615,
+    1.3317705488752143
+  ],
+  "bw_10dB_MHz": 64.0,
+  "bw_vswr2_MHz": 67.0,
+  "directivity_dBi": 7.058916530089902,
+  "rad_efficiency": 0.4927036888147944,
+  "gain_dBi": 3.984774668079765,
+  "front_to_back_dB": 15.25085626423353,
+  "hpbw_E_deg": 88.0,
+  "hpbw_H_deg": 76.0
+}

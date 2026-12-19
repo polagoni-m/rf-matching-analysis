@@ -72,3 +72,18 @@ def test_cpw_synthesis():
 def test_roughness_factor_limits():
     assert ms.roughness_factor([1e6], 1e-6)[0] == pytest.approx(1.0, abs=1e-3)
     assert ms.roughness_factor([1e12], 1e-6)[0] == pytest.approx(2.0, abs=1e-2)
+
+
+@pytest.mark.parametrize("er", [2.2, 3.55, 4.4, 10.2])
+@pytest.mark.parametrize("t", [0.0, 35e-6])
+def test_hammerstad_jensen_static_matches_scikit_rf(er, t):
+    # scikit-rf MLine codes the same Hammerstad-Jensen 1980 equations separately. Agreement to
+    # 1e-8 over 0.1 <= W/h <= 20 catches a wrong constant even where it only matters for wide strips.
+    fr = rf.Frequency(1, 1, 1, "GHz")
+    h = 1e-3
+    for u in (0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0):
+        m = rf.media.MLine(frequency=fr, w=u * h, h=h, t=t, ep_r=er, tand=0.0, rho=1.7e-8,
+                           model="hammerstadjensen", disp="none", diel="frequencyinvariant", z0_port=50)
+        z0, ee = ms.microstrip_static(u * h, h, er, t)
+        assert z0 == pytest.approx(np.real(m.z0[0]), rel=1e-8)
+        assert ee == pytest.approx(np.real(m.ep_reff_f[0]), rel=1e-8)

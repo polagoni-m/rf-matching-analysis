@@ -72,3 +72,32 @@ def test_kit_standards_are_physical():
         assert np.allclose(np.abs(k[n].s[:, 0, 0]), 1.0)
     assert np.allclose(k["load1"].s, 0.0)
     assert pytest.approx(0.0, abs=1e-12) == np.max(np.abs(k["thru"].s[:, 1, 0] - 1))
+
+
+def test_kit_standard_values_closed_form():
+    # open: C(f) = C0 + C1 f behind a 30 ps offset; short: 10 pH behind a 30 ps offset (2 GHz)
+    f = 2e9
+    w = 2 * np.pi * f
+    k = vna.KitDefinition().ideals(rf.Frequency(2, 2, 1, "GHz"))
+    c = 50e-15 + 10e-27 * f
+    g_open = (1 - 1j * w * c * 50) / (1 + 1j * w * c * 50) * np.exp(-2j * w * 30e-12)
+    zs = 1j * w * 10e-12
+    g_short = (zs - 50) / (zs + 50) * np.exp(-2j * w * 30e-12)
+    assert k["open1"].s[0, 0, 0] == pytest.approx(g_open, abs=1e-12)
+    assert k["short1"].s[0, 0, 0] == pytest.approx(g_short, abs=1e-12)
+    for p in (0, 1):
+        assert k["open"].s[0, p, p] == pytest.approx(g_open, abs=1e-12)
+        assert k["short"].s[0, p, p] == pytest.approx(g_short, abs=1e-12)
+
+
+def test_mislabelled_solt_standards_give_gross_error():
+    # SOLT trusts the standard definitions: telling it the open is the short ruins the result
+    m = vna.make_vna(FREQ, seed=3, noise=0.0)
+    kit = vna.KitDefinition()
+    t, d = kit.ideals(FREQ), kit.ideals(FREQ)
+    rng = np.random.default_rng(0)
+    meas = [m.measure(t[n], rng) for n in ("short", "open", "load", "thru")]
+    cal = SOLT(measured=meas, ideals=[d[n] for n in ("open", "short", "load", "thru")])
+    cal.run()
+    c = cal.apply_cal(m.measure(_dut(), rng))
+    assert np.max(np.abs(c.s - _dut().s)) > 0.5

@@ -157,3 +157,38 @@ def test_lossless_network_conserves_power():
     s = tl.abcd_to_s(abcd, 50.0)
     herm = np.conj(np.transpose(s, (0, 2, 1))) @ s
     assert np.allclose(herm, np.eye(2), atol=1e-12)
+
+
+def _load_b(f):
+    zc = 1 / (1j * 2 * np.pi * np.asarray(f) * 1.0e-12)
+    return 150.0 * zc / (150.0 + zc)
+
+
+def test_monte_carlo_yield_definition():
+    # yield = fraction of builds whose worst return loss in the band is >= 10 dB (the default spec)
+    f0, band = 2.45e9, (2.4e9, 2.4835e9)
+    f = np.linspace(2.3e9, 2.6e9, 61)
+    els = mt.with_tolerances(mt.snap_elements(mt.pi_network(complex(_load_b(f0)), 50.0, f0, 3.0)))
+    mc = mt.monte_carlo(els, f, _load_b(f), n=300, seed=1, band=band)
+    inb = (f >= band[0]) & (f <= band[1])
+    worst = (-20 * np.log10(mc["gamma"][:, inb])).min(axis=1)
+    assert mc["yield"] == pytest.approx(np.mean(worst >= 10.0), abs=1e-12)
+    assert 0.0 < mc["yield"] < 1.0  # a case where the threshold decides the answer
+
+
+def test_pi_q8_yield_reproduces_committed_result():
+    import json
+    from pathlib import Path
+
+    f0, band = 2.45e9, (2.4e9, 2.4835e9)
+    fb = np.linspace(1.8e9, 3.1e9, 2601)
+    par = mt.Parasitics()
+    zl0 = complex(_load_b(f0))
+    tuned, _ = mt.retune_with_parasitics(mt.pi_network(zl0, 50.0, f0, 8.0), f0, zl0, 50.0, par)
+    mc = mt.monte_carlo(mt.with_tolerances(tuned), fb, _load_b(fb), 50.0, par, n=1000, seed=11, band=band)
+    res = json.loads((Path(__file__).resolve().parents[1] / "results/matching/matching.json").read_text())
+    row = res["pi_T_Q_study_case_B"]["rows"][4]
+    assert (row["type"], row["Q"]) == ("pi", 8.0)
+    assert mc["yield"] == pytest.approx(row["mc_yield_rl_ge_10dB_in_band"], abs=1e-9)
+    # the re-tuned nominal E24 design already misses 10 dB at the band edge (README says so)
+    assert row["retuned_e24_with_parasitics"]["worst_rl_in_band_dB"] < 10.0

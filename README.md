@@ -69,7 +69,7 @@ flowchart LR
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
-pytest -q                          # 174 tests; the openEMS test skips if the bindings are missing
+pytest -q                          # 186 tests; the openEMS test skips if the bindings are missing
 python scripts/run_all.py          # re-creates every result except the EM runs (about 1 min)
 python scripts/run_all.py --em     # also re-runs the openEMS simulations (needs openEMS)
 ```
@@ -80,7 +80,7 @@ byte for byte.
 **openEMS.** The EM runs use openEMS 0.37.0.post1.dev100 (`openEMS-Project` at commit 6290cef), built from source
 without root access: fparser, CSXCAD and openEMS were built with CMake into a user prefix, TinyXML was
 taken from CSXCAD's `third_party` folder, and the CSXCAD and openEMS Python bindings were pip-installed
-into the virtual environment. CI does not build openEMS, so the EM test is skipped there. The committed
+into the virtual environment (the far-field step also needs `h5py`). CI does not build openEMS, so the EM test is skipped there. The committed
 EM results are still checked by `tests/test_patch.py` and `tests/test_filters.py`.
 
 ## Results
@@ -128,7 +128,9 @@ Q 40 at 1 GHz and 0.08 pF shunt C.
 - **Tolerance Monte-Carlo.** Each design was re-tuned with parasitics, then built 1000 times with
   C0G ±0.1 pF or ±2 % capacitors and ±0.1 nH or ±2 % inductors. The fraction of builds with
   RL ≥ 10 dB across the whole ISM band was 100 % for pi Q = 3, 96 % for pi Q = 5, 24 % for T Q = 5
-  and 0.7 % for pi Q = 8. The widest-band L-networks reached 100 % yield over 2000 builds, at both
+  and 0.7 % for pi Q = 8. For pi Q = 8 the re-tuned nominal E24 design already misses the spec
+  (worst in-band RL 7.26 dB), so its low yield reflects the narrow bandwidth of the E24 design as well
+  as the part tolerances. The widest-band L-networks reached 100 % yield over 2000 builds, at both
   915 MHz and 2.45 GHz.
 - **Single stub on RO4003C-type microstrip.** A 50 ohm line is 1.776 mm wide, with
   lambda_g = 73.56 mm. A short stub of 6.04 mm placed 5.34 mm from the load gives a 528 MHz
@@ -158,7 +160,8 @@ The ground plane extends 20 mm beyond the patch on each side.
 
 The transmission-line model predicts an edge resistance of 288.5 ohm for the RO4003C patch. The FDTD
 inset behaviour corresponds to 167.5 ohm, so the cos² inset law was re-fitted with the simulated
-resistance before moving the probe. Refining the mesh from lambda/25 to lambda/40 moved the final
+resistance before moving the probe. The mesh step is lambda/25 of the free-space wavelength at the top of the excitation band (3.45 GHz),
+3.5 mm, which is about lambda/19 in the RO4003C substrate at 2.45 GHz. Refining it to lambda/40 (2.2 mm) moved the final
 resonance by 6 MHz. FR-4 gives more bandwidth but loses about half the accepted power in the
 dielectric. Neither 37 MHz design covers the full 83.5 MHz ISM band on its own.
 

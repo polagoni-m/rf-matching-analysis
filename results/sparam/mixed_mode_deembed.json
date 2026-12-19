@@ -1,0 +1,43 @@
+{
+  "data": "diff_2xthru/diff_fdf/diff_dut: simulated coupled microstrip example data (scikit-rf docs, BSD-3-Clause)",
+  "port_pairs_0based": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "mixed_mode_max_abs_diff_vs_skrf": 3.51e-16,
+  "mixed_mode_round_trip_err": 4.97e-16,
+  "dut_Sdd21_dB_5GHz": -1.613,
+  "dut_Scc21_dB_5GHz": -2.139,
+  "dut_max_Scd21_dB": -306.5,
+  "raw_fdf_vs_dut": {
+    "max_abs_dSdd21_dB": 1.527,
+    "max_abs_dSdd11": 0.9957,
+    "max_abs_dSdd21_complex": 1.7523
+  },
+  "deembedded_NZC_vs_dut": {
+    "max_abs_dSdd21_dB": 0.616,
+    "max_abs_dSdd11": 0.1258,
+    "max_abs_dSdd21_complex": 0.1316
+  },
+  "deembedded_ZC_vs_dut": {
+    "max_abs_dSdd21_dB": 0.487,
+    "max_abs_dSdd11": 0.1326,
+    "max_abs_dSdd21_complex": 0.1391
+  },
+  "deembedded_NZC_quality": {
+    "max_sigma": 0.9996,
+    "max_reciprocity_err": 8.88e-15
+  },
+  "dut_quality": {
+    "max_sigma": 0.99959,
+    "max_reciprocity_err": 2.33e-16,
+    "causality_energy_frac_s31": 9.188e-07
+  },
+  "noncausal_check_energy_frac": 0.9999
+}

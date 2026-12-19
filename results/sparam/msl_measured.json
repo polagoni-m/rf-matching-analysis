@@ -1,0 +1,40 @@
+{
+  "data": "MSL100/MSL200 FR-4 microstrip, third-party measurement (scikit-rf docs, BSD-3-Clause)",
+  "fit_band_GHz": [
+    0.5,
+    5.0
+  ],
+  "fit_er": 4.3697,
+  "fit_tand": 0.01527,
+  "rms_eeff_residual": 0.02205,
+  "rms_loss_residual_dB_per_m": 0.176,
+  "eeff_meas_1GHz": 3.331,
+  "eeff_model_1GHz": 3.2958,
+  "loss_meas_dB_per_m_2p45GHz": 6.251,
+  "loss_model_dB_per_m_2p45GHz": 6.395,
+  "msl100_quality": {
+    "max_sigma": 1.00752,
+    "max_reciprocity_err": 0.04309,
+    "causality_energy_frac_s21": 3.205e-06
+  },
+  "msl100_ieee_p370_fd_qm": {
+    "causality": {
+      "value": 48.19522828428269,
+      "evaluation": "inconclusive"
+    },
+    "passivity": {
+      "value": 99.99739725797355,
+      "evaluation": "good"
+    },
+    "reciprocity": {
+      "value": 91.92776339030848,
+      "evaluation": "inconclusive"
+    }
+  },
+  "tdr_line_plateau_ohm": 48.6,
+  "model_z0_ohm": 49.43,
+  "renorm_max_abs_diff_vs_skrf": 6.7e-14,
+  "renorm_round_trip_err": 5.91e-14,
+  "s11_dB_2p45GHz_50ohm": -25.35,
+  "s11_dB_2p45GHz_75ohm": -10.98
+}

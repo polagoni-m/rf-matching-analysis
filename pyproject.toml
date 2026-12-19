@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "rfma"
 version = "0.1.0"
 description = "RF transmission-line theory, matching-network design, S-parameter analysis and VNA calibration in Python"
-license = {text = "MIT"}
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = ["numpy", "scipy", "matplotlib", "scikit-rf>=1.0"]
 

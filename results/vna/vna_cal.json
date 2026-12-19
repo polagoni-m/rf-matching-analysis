@@ -1,0 +1,81 @@
+{
+  "note": "all measurements synthetic (random 12-term error model, noise std 1e-3, no instrument)",
+  "freq_GHz": [
+    0.5,
+    6.0,
+    221
+  ],
+  "uncorrected": {
+    "max_abs_err_S": 1.907,
+    "max_abs_err_S11": 1.798,
+    "max_abs_err_S21": 1.786,
+    "max_S21_dB_err_passband": 1.326
+  },
+  "SOLT": {
+    "max_abs_err_S": 0.005322,
+    "max_abs_err_S11": 0.005322,
+    "max_abs_err_S21": 0.003641,
+    "max_S21_dB_err_passband": 0.02627
+  },
+  "SOLT_directivity_err_max": 0.002114,
+  "EightTerm_switch_terms": {
+    "max_abs_err_S": 0.004613,
+    "max_abs_err_S11": 0.004613,
+    "max_abs_err_S21": 0.003799,
+    "max_S21_dB_err_passband": 0.0303
+  },
+  "NIST_multiline_TRL": {
+    "max_abs_err_S": 0.006069,
+    "max_abs_err_S11": 0.006069,
+    "max_abs_err_S21": 0.003341,
+    "max_S21_dB_err_passband": 0.02278
+  },
+  "SOLT_noise_mc_20_seeds": {
+    "median_max_abs_err": 0.006171,
+    "worst_max_abs_err": 0.008251
+  },
+  "SOLT_noiseless_max_abs_err": 1.47e-15,
+  "SOLT_with_port2_cable_drift_2deg_0p05dB": {
+    "max_abs_err_S": 0.03547,
+    "max_abs_err_S11": 0.008985,
+    "max_abs_err_S21": 0.01974,
+    "max_S21_dB_err_passband": 0.05441
+  },
+  "definition_sensitivity_noiseless": {
+    "open_C0_+10fF": {
+      "max_abs_err_S": 0.03563,
+      "max_abs_err_S11": 0.03563,
+      "max_abs_err_S21": 0.004201,
+      "max_S21_dB_err_passband": 0.01125
+    },
+    "short_delay_+2ps": {
+      "max_abs_err_S": 0.0355,
+      "max_abs_err_S11": 0.0355,
+      "max_abs_err_S21": 0.02253,
+      "max_S21_dB_err_passband": 0.06459
+    },
+    "load_51ohm": {
+      "max_abs_err_S": 0.0197,
+      "max_abs_err_S11": 0.0197,
+      "max_abs_err_S21": 0.00869,
+      "max_S21_dB_err_passband": 0.04148
+    },
+    "load_0p1nH": {
+      "max_abs_err_S": 0.03354,
+      "max_abs_err_S11": 0.03354,
+      "max_abs_err_S21": 0.01511,
+      "max_S21_dB_err_passband": 0.02532
+    },
+    "TRL_line_Z0_50p5ohm": {
+      "max_abs_err_S": 0.009545,
+      "max_abs_err_S11": 0.009545,
+      "max_abs_err_S21": 0.004692,
+      "max_S21_dB_err_passband": 0.02084
+    }
+  },
+  "one_port_osl": {
+    "max_abs_diff_vs_skrf": 1.55e-15,
+    "max_abs_err_vs_truth": 0.00511,
+    "e00_max_abs_err": 0.002439
+  }
+}

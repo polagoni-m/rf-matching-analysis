@@ -163,7 +163,7 @@ inset behaviour corresponds to 167.5 ohm, so the cos² inset law was re-fitted w
 resistance before moving the probe. The mesh step is lambda/25 of the free-space wavelength at the top of the excitation band (3.45 GHz),
 3.5 mm, which is about lambda/19 in the RO4003C substrate at 2.45 GHz. Refining it to lambda/40 (2.2 mm) moved the final
 resonance by 6 MHz. FR-4 gives more bandwidth but loses about half the accepted power in the
-dielectric. Neither 37 MHz design covers the full 83.5 MHz ISM band on its own.
+dielectric. Neither design (37 MHz on RO4003C, 62 MHz on FR-4) covers the full 83.5 MHz ISM band on its own.
 
 ![patch EM](results/plots/em_patch.png)
 

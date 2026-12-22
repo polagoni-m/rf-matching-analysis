@@ -184,7 +184,7 @@ def demo_gif():
     yd = 1 / tl.z_from_gamma(walk[-1], 50.0)
     stub = []
     for k in range(n2 + 1):
-        b = sol.B * k / n2
+        b = -sol.B * k / n2  # stub cancels the line susceptance B at d
         stub.append(tl.gamma_load(1 / (yd + 1j * b), 50.0))
     path = np.array(walk + stub)
     fig, ax = plt.subplots(figsize=(4.5, 4.5))

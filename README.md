@@ -69,7 +69,7 @@ flowchart LR
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
-pytest -q                          # 186 tests; the openEMS test skips if the bindings are missing
+pytest -q                          # 214 tests; the openEMS test skips if the bindings are missing
 python scripts/run_all.py          # re-creates every result except the EM runs (about 1 min)
 python scripts/run_all.py --em     # also re-runs the openEMS simulations (needs openEMS)
 ```

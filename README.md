@@ -43,6 +43,10 @@ flowchart LR
 | `rfma/vna.py` | synthetic two-port error model (8-term + switch terms = 12-term), cal-kit standard models, one-port OSL solver |
 | `rfma/spectrum.py` | FFT analyser with RBW / log or power detector / VBW emulation, phase-noise synthesis, polynomial amplifier P1dB and two-tone IP3, mixer spur table |
 
+## Docs
+
+[Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each headline number comes from.
+
 ## Theory in brief
 
 - **Lines.** Z0 = sqrt((R + jwL)/(G + jwC)) and gamma = alpha + j beta = sqrt((R + jwL)(G + jwC)).

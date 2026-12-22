@@ -189,8 +189,6 @@ def spur_table(f_rf, f_lo, max_order=5, f_max=None):
             if fq == 0 or (f_max and fq > f_max):
                 continue
             rows.append((m, n, fq))
-        for n in range(-max_order, max_order + 1):
-            pass
     # include negative m equivalents through |.| already; deduplicate by frequency + order
     seen, out = set(), []
     for m, n, fq in sorted(rows, key=lambda r: (abs(r[0]) + abs(r[1]), r[2])):

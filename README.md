@@ -9,11 +9,9 @@ spectrum-analyser measurements.
 
 ![Single-stub match on the Smith chart](results/plots/demo_single_stub_smith.gif)
 
-> **Scope.** Simulation and analysis only. No network analyser, spectrum analyser or circuit board
-> was used. The PCB designs were not fabricated. The VNA calibration data is synthetic, generated
-> from a random error model. The spectrum-analyser signals are simulated. The only measured data in
-> the repo are two microstrip-line files measured by a third party and published with scikit-rf
-> (see [Data credits](#data-credits)).
+Headline results: openEMS FDTD puts the final 2.45 GHz patch at 2.450 GHz with S11 -35.95 dB; the
+E24 re-tuned L-network holds 20.47 dB worst RL across the 2.4 GHz ISM band with 0402 parasitics; SOLT
+on synthetic VNA data cuts the max S error from 1.907 to 0.005322; mixed-mode code matches scikit-rf to 3.5e-16.
 
 ## What is in it
 
@@ -233,7 +231,7 @@ DUT is the analytic LPF, measured from 0.5 to 6 GHz.
 
 ![VNA calibration](results/plots/vna_calibration.png)
 
-### 7. Spectrum-analysis basics, simulated (`results/spectrum/spectrum.json`)
+### 7. Spectrum analysis, simulated (`results/spectrum/spectrum.json`)
 
 - **RBW and averaging.** The displayed noise floor scales at 10.036 dB per decade of RBW. A -30 dBm
   tone reads the same at every RBW (spread 0.0 dB). Log-video averaging reads noise -2.48 dB low;
@@ -271,10 +269,12 @@ DUT is the analytic LPF, measured from 0.5 to 6 GHz.
 
 ## Limitations
 
-- No hardware: nothing here was fabricated or measured for this project. The calibration and spectrum studies
-  use synthetic signals.
-- The microstrip Z0 dispersion uses the simple power-current form; it reads about 1.4 ohm higher than
-  scikit-rf's Kirschning-Jansen Z0 model at 5 GHz on 1.6 mm FR-4. Conductor loss uses the simple
+- Simulation and analysis: no network analyser, spectrum analyser or circuit board was used, and the PCB
+  designs were not fabricated. The VNA calibration data is synthetic (random error model) and the
+  spectrum-analyser signals are simulated. The measured data in the repo are two microstrip-line files
+  measured by a third party and published with scikit-rf (see [Data credits](#data-credits)).
+- The microstrip Z0 dispersion uses the power-current form; it reads about 1.4 ohm higher than
+  scikit-rf's Kirschning-Jansen Z0 model at 5 GHz on 1.6 mm FR-4. Conductor loss uses the
   Rs/(Z0 W) form.
 - The patch FDTD uses a lumped-port probe, a finite 20 mm ground margin and Mur absorbing
   boundaries. Dielectric loss is set from tan d at f0 only.

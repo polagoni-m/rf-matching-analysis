@@ -11,7 +11,7 @@ spectrum-analyser measurements.
 
 Headline results: openEMS FDTD puts the final 2.45 GHz patch at 2.450 GHz with S11 -35.95 dB; the
 E24 re-tuned L-network holds 20.47 dB worst RL across the 2.4 GHz ISM band with 0402 parasitics; SOLT
-on synthetic VNA data cuts the max S error from 1.907 to 0.005322; mixed-mode code matches scikit-rf to 3.5e-16.
+on synthetic VNA data cuts the passband S21 error from 1.326 dB to 0.02627 dB (max S error after calibration 0.005322); mixed-mode code matches scikit-rf to 3.5e-16.
 
 ## What is in it
 
@@ -76,8 +76,8 @@ python scripts/run_all.py          # re-creates every result except the EM runs 
 python scripts/run_all.py --em     # also re-runs the openEMS simulations (needs openEMS)
 ```
 
-Running `run_all.py` on the development machine reproduced every committed file in `results/`
-byte for byte.
+Running `run_all.py` without `--em` on the development machine reproduced every committed file it writes in
+`results/` byte for byte. The openEMS files in `results/em/` come from the `--em` runs and record run times.
 
 **openEMS.** The EM runs use openEMS 0.37.0.post1.dev100 (`openEMS-Project` at commit 6290cef), built from source
 without root access: fparser, CSXCAD and openEMS were built with CMake into a user prefix, TinyXML was
@@ -164,7 +164,8 @@ The transmission-line model predicts an edge resistance of 288.5 ohm for the RO4
 inset behaviour corresponds to 167.5 ohm, so the cos² inset law was re-fitted with the simulated
 resistance before moving the probe. The mesh step is lambda/25 of the free-space wavelength at the top of the excitation band (3.45 GHz),
 3.5 mm, which is about lambda/19 in the RO4003C substrate at 2.45 GHz. Refining it to lambda/40 (2.2 mm) moved the final
-resonance by 6 MHz. FR-4 gives more bandwidth but loses about half the accepted power in the
+resonance by 6 MHz. On the finer mesh the RO4003C patch resonates at 2.456 GHz with S11 -34.70 dB, and S11 at
+2.450 GHz is -19.04 dB. FR-4 gives more bandwidth but loses about half the accepted power in the
 dielectric. Neither design (37 MHz on RO4003C, 62 MHz on FR-4) covers the full 83.5 MHz ISM band on its own.
 
 ![patch EM](results/plots/em_patch.png)
@@ -182,9 +183,10 @@ sections on RO4003C-type 0.813 mm. The aim is to reject the 4.9 GHz second harmo
 | worst RL in 2.4-2.4835 GHz | 16.01 dB | 9.9 dB |
 | S21 at 4.9 GHz | -24.7 dB | -26.13 dB |
 
-The downward shift of the cutoff comes from the step and open-end fringing capacitance that the
-cascade model leaves out. Another cause is the 58° middle section, too long for the short-line
-approximation. The next design pass would raise the design fc by about 9 % or shorten the
+The downward shift of the cutoff from the analytic curve to openEMS is attributed to the step and open-end
+fringing capacitance that the cascade model leaves out. The short-line approximation sets the section lengths
+(the middle one is 58° long at 3 GHz), so its effect is in both columns: the analytic curve cascades the same
+sections as full transmission lines. The next design pass would raise the design fc by about 9 % or shorten the
 capacitive sections.
 
 ![LPF](results/plots/em_lpf.png)
@@ -208,7 +210,8 @@ capacitive sections.
 ### 6. VNA calibration on synthetic data (`results/vna/vna_cal.json`)
 
 The error boxes are random but physically shaped: about -32 dB directivity, -18 dB source match,
-cable loss and delay, and -22 dB switch terms. Receiver noise has a standard deviation of 1e-3. The
+cable loss and delay (1.2 ns on port 1, 1.5 ns on port 2), and -22 dB switch terms. The uncorrected S error
+of 1.907 includes the phase rotation from these cable delays. Receiver noise has a standard deviation of 1e-3. The
 DUT is the analytic LPF, measured from 0.5 to 6 GHz.
 
 | | max abs error in S | max S21 error in passband |
@@ -240,6 +243,8 @@ DUT is the analytic LPF, measured from 0.5 to 6 GHz.
   0.851 dB (VBW = 0.03 RBW).
 - **Phase noise.** A 50 MHz oscillator was synthesised from an L(f) profile and re-measured. The
   result is -114.98 dBc/Hz at 100 kHz offset (spec -115) and -134.76 dBc/Hz at 1 MHz (spec -135).
+  Across the five offsets from 10 kHz to 10 MHz the largest difference from the profile is 1.17 dB, at 10 kHz
+  (-96.17 dBc/Hz against -95).
   RMS jitter over 10 kHz-10 MHz is 8057.0 fs from the profile and 8138.3 fs from the synthesised
   phase.
 - **Amplifier** (cubic polynomial, 20 dB gain).
@@ -249,7 +254,7 @@ DUT is the analytic LPF, measured from 0.5 to 6 GHz.
     extraction drifts to -6.549 dBm at -15 dBm per tone as the model compresses.
 - **Mixer.** RF 2.45 GHz at -30 dBm and LO 2.2 GHz at +7 dBm. The 250 MHz IF is at -38.03 dBm
   (conversion gain -8.03 dB). All 21 of 21 spectral lines above -120 dBm were identified as
-  m·LO ± n·RF products of order 5 or less.
+  m·LO ± n·RF products of order 5 or less, as expected for the 5th-order power-series mixer model.
 
 ![spectrum](results/plots/spectrum_study.png)
 
